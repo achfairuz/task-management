@@ -10,6 +10,17 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
+// Register godoc
+// @Summary Register user baru
+// @Description Mendaftarkan user baru ke sistem
+// @Tags Auth
+// @Accept json
+// @Produce json
+// @Param request body auth.RegisterDTO true "Data registrasi user"
+// @Success 201 {object} map[string]string
+// @Failure 400 {object} map[string]string
+// @Failure 500 {object} map[string]string
+// @Router /auth/register [post]
 func Register(c *gin.Context) {
 	var req auth.RegisterDTO
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -50,6 +61,17 @@ func Register(c *gin.Context) {
 	})
 }
 
+// Login godoc
+// @Summary Login user
+// @Description Login dengan email dan password untuk mendapatkan token JWT
+// @Tags Auth
+// @Accept json
+// @Produce json
+// @Param request body auth.LoginDto true "Kredensial login"
+// @Success 200 {object} map[string]string
+// @Failure 400 {object} map[string]string
+// @Failure 401 {object} map[string]string
+// @Router /auth/login [post]
 func Login(c *gin.Context) {
 	var req auth.LoginDto
 	if err := c.ShouldBindJSON(&req); err != nil {
